@@ -3,23 +3,39 @@
 
 **2. [Getting Started](#2-getting-started)**
 
-**3. [How to equalize power for same bifurcation levels of KIDs](#3-normalizing-bifurcation-powers)**
+**3. [Additional Scripts](#3-additional-scripts)**
 
-**4. [Common issues](#4-common-issues)**
+**4. [How to equalize power for same bifurcation levels of KIDs](#4-normalizing-bifurcation-powers)**
+
+**5. [Common issues](#5-common-issues)**
 
 
 ### 2 Getting Started
 * Start up the TUI with _python kidPy.py_ (sudo may be required)
 
+### 3 Additional Scripts
+The folder scripts in kidPy contain some additional scripts that you can use by choosing option _16 Execute a script_ from the TUI. A description of these scripts is below. 
+* **fine_gain.py** This script takes two target sweeps one with a small span that samples the resonator loop well and the other is a larger gain scan that samples gain variation and the effects of cable delay. 
+  * You can changed the spans and step size as necessary by directly editing the script.
+  * If you select _fit_scans = True_ in the script, after finishing taking the data it will run a fitter over the iq sweeps outputting plots both of the fits and a summary plot fit_results.pdf that will display frequencies, Qs, and the non-linearity parameter a for all the resonators. In addition it will output csv and .npy files containing all of the fitted parameters. These files can be found in the fine scan's output directory. 
 
-### 3 Normalizing bifurcation powers
-The software allows you to apply a transfer function to normalize the tone powers so that they are all at the same level. However for taking noise data in the lab or for observing at the telescope you often want to drive all of the resonators at maximum power. Often this is just a little below bifurcation of the resonator. This maximizes the clearance of your detector noise compared to the noise of your amplifier. For various reason you may find that all of your resonators do not bifurcate at the exact same drive power. In this case you would like to normalize the tone powers so that they all bifurcate at the same power for a given digital attenuator setting. 
+* **tune_min.py** This script looks at the last target sweep and changes the frequencies in the comb to be the minimum of each resonator from the last target sweep. 
+  * By default it trys to apply the last transfer function. 
+
+* **tune_max_didq.py** This script looks at the last target sweep and changes the frequencies in the comb to the frequency that has the maximum separation in IQ space from adjacent frequency points. 
+ *This is the best location for taking noise data as it maximizes the clearance over amplifier noise. 
+
+* some additional scripts are discussed in section 4 Normalizing bifurcation powers
+
+
+### 4 Normalizing bifurcation powers
+TUI _option 5 Apply inverse transfer function_ allows you to apply a transfer function to normalize the tone powers so that they are all at the same level. However for taking noise data in the lab or for observing at the telescope you often want to drive all of the resonators at maximum power. Often this is just a little below bifurcation of the resonator. This maximizes the clearance of your detector noise compared to the noise of your amplifier. For various reasons you may find that all of your resonators do not bifurcate at the exact same drive power. In this case you would like to normalize the tone powers so that they all bifurcate at the same power for a given digital attenuator setting. 
 
 kidPy contains extra scripts to allow you to do just that.
 
 
 **Step 0.** 
-* Before starting make sure you are at the temperature you want to operate at and have all of your coax lines, attenuators, filters, amplifiers, configured as you want them to stay. Changing these may changed the transfer function of your system invalidating the inverse transfer function you calculate.
+* Before starting make sure you are at the temperature you want to operate at and have all of your coax lines, attenuators, filters and amplifiers, configured as you want them to stay. Changing these may change the transfer function of your system invalidating the inverse transfer function you calculate.
 
 **Step 1.** 
 Take a power sweep. 
@@ -27,50 +43,52 @@ Take a power sweep.
 
 * This is accomplished with the script **power_sweep.py**
      
-   * Activate it by choosing option 16 from the TUI and typing _power_sweep.py_ when prompted
+   * Activate it by choosing option _16 Execute a script_ from the TUI and typing _power_sweep.py_ when prompted
+   * Before running power_sweep.py open the script and configure the gain and fine sweep parameters and the power levels that you want to sweep over within the script 
 
-* Currently power_sweep.py is only set up for labbrick attenuators. When I get my hands on a rudat this will be changed.
+   * Currently power_sweep.py is only set up for labbrick attenuators. When I get my hands on a rudat I will try to make it compatible with either.
 
-**Step 2.** fit the nonlinearity parameter. 
+**Step 2.** Fit the nonlinearity parameter. 
 
 * Now you want to fit the nonlinearity parameter as a function of power. 
 
 * This is accomplished with the script **analyze_power_sweep.py**
 
-   * Call this function with python outside of the TUI in a directory where you would like it store plots and output transfer functions
+   * Call this function with python outside of the TUI in a directory where you would like it store plots and output transfer functions.
 
-* This script will output fits for all of the resonators of the non-linearity parameter _a_ versus digital attenuator power
+* This script will output fits for all of the resonators of the non-linearity parameter _a_ versus digital attenuator power.
 
-* Fitting is done both in Magnitude space and IQ space. Fitting in magnitude space tends to be more reliable so the program uses the magnitude fits to produce an inverse transfer function that normalizes all of the tone powers so that all of the resonators will all bifurcate at the same power as set by your digital attenuator.  
+* Fitting is done both in magnitude space and IQ space. Fitting in magnitude space tends to be more reliable so the program uses the magnitude fits to produce an inverse transfer function that normalizes all of the tone powers so that all of the resonators will all bifurcate at the same power as set by your digital attenuator.  
 
-**Step 3.** take output trans_func and apply it to the frequency comb
+**Step 3.** Take output trans_func and apply it to the frequency comb
 
 * Now you want to apply your transfer function you derived to the systems frequency comb. 
 
 * This is accomplished with the script **apply_custom_transfunc.py**
      
     * Edit transfunc_filename in the top of the script to the name of the transfunc analyze_power_sweep produced.
-    * Select option 16 Execute a script from the TUI and type _apply_custom_transfunc.py_ when prompted
+    * Select option _16 Execute a script_ from the TUI and type _apply_custom_transfunc.py_ when prompted
 
 * Your transfer function should be applied. 
-   * One way to confirm that it is being applied is to what the output of the downsampled tone powers (option 3 of kidPy.py plot)
+   * One way to confirm that it is being applied is to what the output of the Downsampled Channel Magnitudes (option 3 of KID-PY ROACH2 snap plots)
 
 * Test your transfer function by doing a second power_sweep or a fine_gain.py with analyze = True looking at the output fit_results.pdf to see if all resonators have the same non-linearity parameter (plot on page 3)
 
 **Additional notes**
-* last time I tested this for some reason my transfer function was no longer optimum after cycling the fridge. I am not sure if this is because of the KIDs I was testing or not. In theory you should only have to do this one per cooldown. If your Qs change your bifurcation power will also change so if you operate at a different temperature the transfer function may no longer be ideal. 
+* last time I tested this for some reason my transfer function was no longer optimum after cycling the fridge. I am not sure if this is because of the KIDs I was testing or not. In theory you should only have to do this once per cooldown. If your Qs change your bifurcation power will also change so if you operate at a different temperature the transfer function may no longer be ideal. 
 
-### 4 Common Issues
+### 5 Common Issues
 
 * PYTHONPATH issues with sudo. 
   * sudo doesn't preserve your pythonpath. I fixed this with the line below in my .bashrc
   * alias sudo='sudo PYTHONPATH=$PYTHONPATH'
 
 * Non Roach Packet recived
-   * this happens to me everytime I restart the computer because it resets my mtu on my ethernet for receiving UDP packets
+   * This happens to me everytime I restart the computer because it resets my mtu on my ethernet for receiving UDP packets
    * sudo ifconfig eth1 -mtu 9000
-   * need to figure out how to set this up permanently 
-   * Also check that you mac address and ip address that receive the UDP packets are correct in your general_config
+   * need to figure out how to set this up permanently .
+   * Also check that you mac address and ip address that receive the UDP packets are correct in your general_config.
+   * Wireshark is also helpful to see if packets are being transmitted or not. 
 
 
 

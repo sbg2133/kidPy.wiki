@@ -5,7 +5,7 @@
 
 **3. [How to equalize power for same bifurcation levels of KIDs](#3-normalizing-bifurcation-powers)**
 
-**4. [Common issues](#4.-common-issues)**
+**4. [Common issues](#4-common-issues)**
 
 
 
@@ -54,7 +54,7 @@ take a power sweep.
 **Additional notes**
 * last time I tested this for some reason my transfer function was no longer optimum after cycling the fridge. I am not sure if this is because of the KIDs I was testing or not. In theory you should only have to do this one per cooldown.  
 
-4. Common Issues
+### 4 Common Issues
 
 
 

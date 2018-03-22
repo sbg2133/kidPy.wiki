@@ -1,14 +1,15 @@
 # Table of Contents
 **1. Setting up your general_config file**
 
-**2. Getting Started**
+**2. [Getting Started](#2-getting-started)**
 
 **3. [How to equalize power for same bifurcation levels of KIDs](#3-normalizing-bifurcation-powers)**
 
 **4. [Common issues](#4-common-issues)**
 
 
-
+### 2 Getting Started
+*start up the TUI with python kidPy.py (sudo may be required)
 
 
 ### 3 Normalizing bifurcation powers
@@ -55,6 +56,16 @@ take a power sweep.
 * last time I tested this for some reason my transfer function was no longer optimum after cycling the fridge. I am not sure if this is because of the KIDs I was testing or not. In theory you should only have to do this one per cooldown.  
 
 ### 4 Common Issues
+
+* PYTHONPATH issues with sudo. 
+  * sudo doesn't preserve your pythonpath I fixed this with the line
+  * alias sudo='sudo PYTHONPATH=$PYTHONPATH'
+
+* Non Roach Packet recived
+   * this happens to me everytime I restart the computer because it resets my mtu on my ethernet for receiving UDP packets
+   * sudo ifconfig eth1 -mtu 9000
+   * need to figure out how to set this up permanently 
+
 
 
 

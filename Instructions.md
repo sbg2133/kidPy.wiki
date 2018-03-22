@@ -7,38 +7,45 @@
 ### 3 Normalizing bifurcation powers
 The software allows you to apply a transfer function to normalize the tone powers so that they are all at the same level. However for taking noise data in the lab or for observing at the telescope you often want to drive all of the resonators at maximum power. Often this is just a little below bifurcation of the resonator. This maximizes the clearance of your detector noise compared to the noise of your amplifier. For various reason you may find that all of your resonators do not bifurcate at the exact same drive power. In this case you would like to normalize the tone powers so that they all bifurcate at the same power for a given digital attenuator setting. 
 
-kidPy contains to extra script to allow you to do just that.
+kidPy contains to extra scripts to allow you to do just that.
 
 **Step 1.** 
 take a power sweep. 
 -You want to take a power sweep. This is an iq sweep both a fine sweep and a gain (coarse) sweep at a range of power levels going from reasonably below bifurcation for every resonator to above bifurcation for every resonator. 
 
--This is accomplished with the script power_sweep.py 
+* This is accomplished with the script **power_sweep.py**
      
-     Activate it by choosing option 16 from the TUI and typing power_sweep.py when prompted
+   * Activate it by choosing option 16 from the TUI and typing power_sweep.py when prompted
 
-Currently power_sweep.py is only set up for labbrick attenuators. When I get my hands on a rudat this will be changed.
+* Currently power_sweep.py is only set up for labbrick attenuators. When I get my hands on a rudat this will be changed.
 
 **Step 2.** fit the nonlinearity parameter. 
 
--Now you want to fit the nonlinearity parameter as a function of power. 
+* Now you want to fit the nonlinearity parameter as a function of power. 
 
--This is accomplished with the script analyze_power_sweep.py
+* This is accomplished with the script **analyze_power_sweep.py**
 
--This script will output fits for all of the resonators of the non-linearity parameter _a_ versus digital attenuator power
+   * Call this function with python outside of the TUI in a directory where you would like it store plots and output transfer functions
 
--Fitting is done both in Magnitude space and IQ space. Fitting in magnitude space tends to be more reliable so the program uses the magnitude fits to produce an inverse transfer function that normalizes all of the tone powers so that all of the resonators will all bifurcate at the same power as set by your digital attenuator.  
+* This script will output fits for all of the resonators of the non-linearity parameter _a_ versus digital attenuator power
+
+* Fitting is done both in Magnitude space and IQ space. Fitting in magnitude space tends to be more reliable so the program uses the magnitude fits to produce an inverse transfer function that normalizes all of the tone powers so that all of the resonators will all bifurcate at the same power as set by your digital attenuator.  
 
 **Step 3.** take output trans_func and apply it to the frequency comb
 
--Now you want to apply your transfer function you derived to the systems frequency comb. 
+* Now you want to apply your transfer function you derived to the systems frequency comb. 
 
--This is accomplished with the script apply_custom_transfunc.py
-     edit transfunc_filename in the top of the script to the name of the transfunc analyze_power_sweep produced
+* This is accomplished with the script **apply_custom_transfunc.py**
+     
+    * Edit transfunc_filename in the top of the script to the name of the transfunc analyze_power_sweep produced.
 
--Your transfer function should be applied. One way to confirm that it is being applied is to what the output of the downsampled tone powers (option 3 of kidPy.py plot)
+* Your transfer function should be applied. 
+   * One way to confirm that it is being applied is to what the output of the downsampled tone powers (option 3 of kidPy.py plot)
 
--test your transfer function by doing a second power_sweep or a fine_gain.py with analyze = True looking at the output fit_results.pdf to see if all resonators have the same non-linearity parameter (plot on page 3)
+* Test your transfer function by doing a second power_sweep or a fine_gain.py with analyze = True looking at the output fit_results.pdf to see if all resonators have the same non-linearity parameter (plot on page 3)
+
+**Additional notes**
+* last time I tested this for some reason my transfer function was no longer optimum after cycling the fridge. I am not sure if this is because of the KIDs I was testing or not. In theory you should only have to do this one per cooldown.  
 
 
 

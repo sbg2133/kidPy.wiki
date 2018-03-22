@@ -20,7 +20,7 @@ The folder scripts in kidPy contain some additional scripts that you can use by 
   * If you select _fit_scans = True_ in the script, after finishing taking the data it will run a fitter over the iq sweeps outputting plots both of the fits and a summary plot fit_results.pdf that will display frequencies, Qs, and the non-linearity parameter a for all the resonators. In addition it will output csv and .npy files containing all of the fitted parameters. These files can be found in the fine scan's output directory. 
 
 * **tune_min.py** This script looks at the last target sweep and changes the frequencies in the comb to be the minimum of each resonator from the last target sweep. 
-  * By default it trys to apply the last transfer function. 
+  * By default it tries to apply the last transfer function. 
 
 * **tune_max_didq.py** This script looks at the last target sweep and changes the frequencies in the comb to the frequency that has the maximum separation in IQ space from adjacent frequency points. 
  *This is the best location for taking noise data as it maximizes the clearance over amplifier noise. 

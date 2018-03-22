@@ -33,6 +33,10 @@ TUI _option 5 Apply inverse transfer function_ allows you to apply a transfer fu
 
 kidPy contains extra scripts to allow you to do just that.
 
+Warning the analysis code has dependencies on a different github repository located here
+[submm_python_routines](https://github.com/GlennGroupUCB/submm_python_routines.git)
+you will need to clone it and put it in your python path
+
 
 **Step 0.** 
 * Before starting make sure you are at the temperature you want to operate at and have all of your coax lines, attenuators, filters and amplifiers, configured as you want them to stay. Changing these may change the transfer function of your system invalidating the inverse transfer function you calculate.

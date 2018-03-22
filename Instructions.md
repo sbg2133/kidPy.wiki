@@ -23,7 +23,7 @@ take a power sweep.
 
 * This is accomplished with the script **power_sweep.py**
      
-   * Activate it by choosing option 16 from the TUI and typing power_sweep.py when prompted
+   * Activate it by choosing option 16 from the TUI and typing _power_sweep.py_ when prompted
 
 * Currently power_sweep.py is only set up for labbrick attenuators. When I get my hands on a rudat this will be changed.
 
@@ -46,6 +46,7 @@ take a power sweep.
 * This is accomplished with the script **apply_custom_transfunc.py**
      
     * Edit transfunc_filename in the top of the script to the name of the transfunc analyze_power_sweep produced.
+    * Select option 16 Execute a script from the TUI and type _apply_custom_transfunc.py_ when prompted
 
 * Your transfer function should be applied. 
    * One way to confirm that it is being applied is to what the output of the downsampled tone powers (option 3 of kidPy.py plot)

@@ -9,7 +9,7 @@
 
 
 ### 2 Getting Started
-*start up the TUI with python kidPy.py (sudo may be required)
+* Start up the TUI with _python kidPy.py_ (sudo may be required)
 
 
 ### 3 Normalizing bifurcation powers

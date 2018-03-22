@@ -5,8 +5,7 @@
 
 **3. [How to equalize power for same bifurcation levels of KIDs](#3-normalizing-bifurcation-powers)**
 
-
-
+**4. [Common issues](#4-common-issues)**
 
 
 

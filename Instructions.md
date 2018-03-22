@@ -5,7 +5,7 @@
 
 
 ### 3 Normalizing bifurcation powers
-The software allows you to apply a transfer function to normalize the tone powers so that they are all at the same level. However for taking noise data in the lab or for observing at the telescope you often want to drive all of the resonators at maximum power. Often this is just a little below bifurcation of the resonator. This maximizes the clearance of you detector noise compared to the noise of your amplifier. For various reason you may find that all of your resonators do not bifurcate at the exact same drive power. In this case you would like to normalize the tone powers so that they all bifurcate at the same power for a given digital attenuator setting. 
+The software allows you to apply a transfer function to normalize the tone powers so that they are all at the same level. However for taking noise data in the lab or for observing at the telescope you often want to drive all of the resonators at maximum power. Often this is just a little below bifurcation of the resonator. This maximizes the clearance of your detector noise compared to the noise of your amplifier. For various reason you may find that all of your resonators do not bifurcate at the exact same drive power. In this case you would like to normalize the tone powers so that they all bifurcate at the same power for a given digital attenuator setting. 
 
 kidPy contains to extra script to allow you to do just that.
 

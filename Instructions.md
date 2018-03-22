@@ -13,7 +13,9 @@ kidPy contains to extra script to allow you to do just that.
 take a power sweep. 
 -You want to take a power sweep. This is an iq sweep both a fine sweep and a gain (coarse) sweep at a range of power levels going from reasonably below bifurcation for every resonator to above bifurcation for every resonator. 
 
-This is accomplished with the script power_sweep.py Activate it by choosing option 16 from the TUI and typing power_sweep.py when prompted
+-This is accomplished with the script power_sweep.py 
+     
+     Activate it by choosing option 16 from the TUI and typing power_sweep.py when prompted
 
 Currently power_sweep.py is only set up for labbrick attenuators. When I get my hands on a rudat this will be changed.
 

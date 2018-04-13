@@ -25,7 +25,7 @@ The folder scripts in kidPy contain some additional scripts that you can use by 
 * **tune_max_didq.py** This script looks at the last target sweep and changes the frequencies in the comb to the frequency that has the maximum separation in IQ space from adjacent frequency points. 
  *This is the best location for taking noise data as it maximizes the clearance over amplifier noise. 
 
-* some additional scripts are discussed in section 4 Normalizing bifurcation powers
+* some additional scripts are discussed in [section 4](#4-normalizing-bifurcation-powers) for normalizing bifurcation powers.
 
 
 ### 4 Normalizing bifurcation powers

@@ -83,23 +83,25 @@ Take a power sweep.
 
 ### 5 Common Issues
 
-* PYTHONPATH issues with sudo. 
+* **PYTHONPATH issues with sudo** 
   * sudo doesn't preserve your pythonpath. I fixed this with the line below in my .bashrc
   * alias sudo='sudo PYTHONPATH=$PYTHONPATH'
 
-* Non Roach Packet received
+* **Non Roach Packet received**
    * This happens to me everytime I restart the computer because it resets my mtu on my ethernet for receiving UDP packets
    * sudo ifconfig eth1 -mtu 9000
    * need to figure out how to set this up permanently.
    * Also check that your mac address and ip address that receives the UDP packets are correct in your general_config.
    * Wireshark is also helpful to see if packets are being transmitted or not. 
 
-* Dropping Packets. 
+* **Dropping Packets** 
    * If you see missing data in your time series you are probably dropping packets. The best way to check this is to look at the output of the streaming data time and packet_count files. If you use read_multitone.read_stream() from https://github.com/GlennGroupUCB/submm_python_routines it should auto warn you that you are dropping packets. Other wise read in the time and packet_count files and plot the delta between points.
 
-   * `plt.plot((time-np.roll(time,1))[1:])`
 
-   * `plt.plot((packet_count-np.roll(packet_count,1))[1:])` 
+```python 
+plt.plot((time-np.roll(time,1))[1:])
+plt.plot((packet_count-np.roll(packet_count,1))[1:])
+```
 
    * If the second plot shows any variation from 1 packet you have dropped packets. Next you want to examine the first plot of the delta time. An example is below
 

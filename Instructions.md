@@ -95,17 +95,30 @@ Take a power sweep.
    * Wireshark is also helpful to see if packets are being transmitted or not. 
 
 * Dropping Packets. 
-   * If see missing data in your time series you are probably dropping packets. The best way to check this is to look at the output of the streaming data time and packet_count files. If you use read_multitone.read_stream() from https://github.com/GlennGroupUCB/submm_python_routines it should auto warn you that you are dropping packets. Other wise read in the time and packet count files and plot the delta between points.
+   * If you see missing data in your time series you are probably dropping packets. The best way to check this is to look at the output of the streaming data time and packet_count files. If you use read_multitone.read_stream() from https://github.com/GlennGroupUCB/submm_python_routines it should auto warn you that you are dropping packets. Other wise read in the time and packet_count files and plot the delta between points.
 
- plt.plot((time-np.roll(time,1))[1:]) 
+   * `plt.plot((time-np.roll(time,1))[1:])`
 
- plt.plot((packet_count-np.roll(packet_count,1))[1:]) 
+   * `plt.plot((packet_count-np.roll(packet_count,1))[1:])` 
 
-if the second plot shows any variation from one you have dropped packets. Next you want to examine the plot of the delta time. An example is below
+   * If the second plot shows any variation from 1 packet you have dropped packets. Next you want to examine the first plot of the delta time. An example is below
 
-[[/images/time_plot.png]]
+   * [[/images/time_plot.png]]
 
-![hello](/images/time_plot.png)
+
+    * Here there are several instances where the delta t between grabbing packets jumps to ~0.4 seconds. This can happen for a variaty of reason but probably the kernal has decided to task this processors with some other task and the grabbing of the packets gets delayed. In this case our max and default buffer sizes, which you can find with the following command were both 212992 bytes
+
+    * `sysctl net.core.rmem_max`
+
+    * `sysctl net.core.rmem_default`
+
+    * The packet size is 8324 bytes so we had room for 212992/8324 = 25 packets in our buffer. However, we have several delays that are 0.4 seconds long meaning if we are sampling at 488 Hz 0.4*488 = 195 packets accumulated during that time. Since our buffer was only set to 25 packets 170 packets get dropped. In order to fix this you need to increase your systems buffer size to be greater than the spikes (in packet units) in your delta t plot. In this case I just increased the buffer size to 25 Mb or 3149 packets with the following commands
+
+    * `sudo sysctl -w net.core.rmem_max = 26214400`
+
+    * `sudo sysctl -w net.core.rmem_default = 26214400`
+
+    * kidPy will detect this change and change the buffer size accordingly. Note that the buffer will fill up with old packets thus before you take any data you need to clean out the buffer. The kidPy software does this for you, but the larger you make the buffer the more time it will take to clean it out. For this case and computer it took 20ms to clear out the 25 Mb buffer. 
 
 
 

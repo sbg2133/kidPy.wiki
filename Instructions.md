@@ -103,6 +103,10 @@ Take a power sweep.
 
 if the second plot shows any variation from one you have dropped packets. Next you want to examine the plot of the delta time. An example is below
 
+[[/images/time_plot.png]]
+
+![hello](/images/time_plot.png)
+
 
 
 

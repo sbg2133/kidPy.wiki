@@ -95,7 +95,13 @@ Take a power sweep.
    * Wireshark is also helpful to see if packets are being transmitted or not. 
 
 * Dropping Packets. 
-   * If see missing data in your time series you are probably dropping packets. The best way to check this is to look at the output of the streaming data time and packet_count files. If you use read_multitone.read_stream() from https://github.com/GlennGroupUCB/submm_python_routines it should auto warn you that you are dropping packets. Other wise read in the time and packet count files and plot the delta between points. plt.plot((time-np.roll(time,1))[1:]) and plt.plot((packet_count-np.roll(packet_count,1))[1:]) if the second plot shows any variation from one you have dropped packets. Next you want to examine the plot of the delta time. An example is below
+   * If see missing data in your time series you are probably dropping packets. The best way to check this is to look at the output of the streaming data time and packet_count files. If you use read_multitone.read_stream() from https://github.com/GlennGroupUCB/submm_python_routines it should auto warn you that you are dropping packets. Other wise read in the time and packet count files and plot the delta between points.
+
+ plt.plot((time-np.roll(time,1))[1:]) 
+
+ plt.plot((packet_count-np.roll(packet_count,1))[1:]) 
+
+if the second plot shows any variation from one you have dropped packets. Next you want to examine the plot of the delta time. An example is below
 
 
 

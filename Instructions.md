@@ -116,9 +116,9 @@ plt.plot((packet_count-np.roll(packet_count,1))[1:])
 
     * The packet size is 8324 bytes so we had room for 212992/8324 = 25 packets in our buffer. However, we have several delays that are 0.4 seconds long meaning if we are sampling at 488 Hz 0.4*488 = 195 packets accumulated during that time. Since our buffer was only set to 25 packets 170 packets get dropped. In order to fix this you need to increase your systems buffer size to be greater than the spikes (in packet units) in your delta t plot. In this case I just increased the buffer size to 25 Mb or 3149 packets with the following commands
 
-    * `sudo sysctl -w net.core.rmem_max = 26214400`
+    * `sudo sysctl -w net.core.rmem_max=26214400`
 
-    * `sudo sysctl -w net.core.rmem_default = 26214400`
+    * `sudo sysctl -w net.core.rmem_default=26214400`
 
     * kidPy will detect this change and change the buffer size accordingly. Note that the buffer will fill up with old packets thus before you take any data you need to clean out the buffer. The kidPy software does this for you, but the larger you make the buffer the more time it will take to clean it out. For this case and computer it took 20ms to clear out the 25 Mb buffer. 
 

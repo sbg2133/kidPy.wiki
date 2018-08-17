@@ -124,6 +124,7 @@ plt.plot((packet_count-np.roll(packet_count,1))[1:])
 
 Additionally, to make this change persistent, add these lines to the end of /etc/sysctl.conf(as root)
 > net.core.rmem_max = 26214400
+
 > net.core.rmem_default = 26214400
 
 

@@ -120,8 +120,11 @@ plt.plot((packet_count-np.roll(packet_count,1))[1:])
 
     * `sudo sysctl -w net.core.rmem_default=26214400`
 
-    * kidPy will detect this change and change the buffer size accordingly. Note that the buffer will fill up with old packets thus before you take any data you need to clean out the buffer. The kidPy software does this for you, but the larger you make the buffer the more time it will take to clean it out. For this case and computer it took 20ms to clear out the 25 Mb buffer. 
+    * kidPy will detect this change and change the buffer size accordingly. Note that the buffer will fill up with old packets thus before you take any data you need to clean out the buffer. The kidPy software does this for you, but the larger you make the buffer the more time it will take to clean it out. For this case and computer it took 20ms to clear out the 25 Mb buffer.
 
+Additionally, to make this change persistent, add these lines to the end of /etc/sysctl.conf(as root)
+    net.core.rmem_max = 26214400
+    net.core.rmem_default = 26214400
 
 
 

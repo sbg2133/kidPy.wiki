@@ -19,11 +19,8 @@ The folder scripts in kidPy contain some additional scripts that you can use by 
   * You can changed the spans and step size as necessary by directly editing the script.
   * If you select _fit_scans = True_ in the script, after finishing taking the data it will run a fitter over the iq sweeps outputting plots both of the fits and a summary plot fit_results.pdf that will display frequencies, Qs, and the non-linearity parameter a for all the resonators. In addition it will output csv and .npy files containing all of the fitted parameters. These files can be found in the fine scan's output directory. 
 
-* **tune_min.py** This script looks at the last target sweep and changes the frequencies in the comb to be the minimum of each resonator from the last target sweep. 
+* **tune_min.py** and **tune_max_didq.py** These scripts look at the last target sweep and changes the frequencies in the comb to be the minimum of each resonator from the last target sweep or for tune_max_didq.py to the frequency that has the maximum separation in IQ space from adjacent frequency points. By default, it will bring up an interactive plot where you can scroll through the resonators by pressing the left and right arrows on your keyboard and you can change the number of points around the old center frequency to look for the new optimize value by pressing the up and down arrows on your keyboard. In addition, you can hold shift and right click on the magnitude plot to override the automatically picked frequency for any of the points shown on the plot.  
   * By default it tries to apply the last transfer function. 
-
-* **tune_max_didq.py** This script looks at the last target sweep and changes the frequencies in the comb to the frequency that has the maximum separation in IQ space from adjacent frequency points. 
- *This is the best location for taking noise data as it maximizes the clearance over amplifier noise. 
 
 * some additional scripts are discussed in [section 4](#4-normalizing-bifurcation-powers) for normalizing bifurcation powers.
 

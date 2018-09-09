@@ -52,17 +52,19 @@ Take a power sweep.
 
    * Currently power_sweep.py is only set up for labbrick attenuators. When I get my hands on a rudat I will try to make it compatible with either.
 
-**Step 2.** Fit the nonlinearity parameter. 
+**Step 2.** Fit the nonlinearity parameter and choose power levels. 
 
 * Now you want to fit the nonlinearity parameter as a function of power. 
 
-* This is accomplished with the script **analyze_power_sweep.py**
+* This is accomplished with the script **analyze_power_sweep_interactive.py**
 
    * Call this function with python outside of the TUI in a directory where you would like it store plots and output transfer functions.
 
 * This script will output fits for all of the resonators of the non-linearity parameter _a_ versus digital attenuator power.
 
-* Fitting is done both in magnitude space and IQ space. Fitting in magnitude space tends to be more reliable so the program uses the magnitude fits to produce an inverse transfer function that normalizes all of the tone powers so that all of the resonators will all bifurcate at the same power as set by your digital attenuator.  
+* Fitting is done both in magnitude space and IQ space. Fitting in magnitude space tends to be more reliable so the program uses the magnitude fits to produce an inverse transfer function that normalizes all of the tone powers so that all of the resonators will all bifurcate at the same power as set by your digital attenuator. 
+
+* Since the fitting never works perfectly after the data have been analyzed an interactive plot will pop up. You can scroll through the resonators by pushing the left and right arrows on the keyboard and you can change the plotted power level by pushing the up and down arrows on the keyboard. If you see that the program has chosen the wrong power you can override that choice by either holding shift and right clicking on the bottom plot where you would like the chosen power to be or you can hold shift and press enter to choose the currently displayed power level as the chosen power level. A screenshot of this interface is shown below. 
 
 **Step 3.** Take output trans_func and apply it to the frequency comb
 
@@ -77,9 +79,6 @@ Take a power sweep.
    * One way to confirm that it is being applied is to what the output of the Downsampled Channel Magnitudes (option 3 of KID-PY ROACH2 snap plots)
 
 * Test your transfer function by doing a second power_sweep or a fine_gain.py with analyze = True looking at the output fit_results.pdf to see if all resonators have the same non-linearity parameter (plot on page 3)
-
-**Additional notes**
-* last time I tested this for some reason my transfer function was no longer optimum after cycling the fridge. I am not sure if this is because of the KIDs I was testing or not. In theory you should only have to do this once per cooldown. If your Qs change your bifurcation power will also change so if you operate at a different temperature the transfer function may no longer be ideal. 
 
 ### 5 Common Issues
 

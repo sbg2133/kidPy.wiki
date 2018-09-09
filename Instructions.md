@@ -29,7 +29,7 @@ The folder scripts in kidPy contain some additional scripts that you can use by 
 
 
 ### 4 Normalizing bifurcation powers
-TUI _option 5 Apply inverse transfer function_ allows you to apply a transfer function to normalize the tone powers so that they are all at the same level. However for taking noise data in the lab or for observing at the telescope you often want to drive all of the resonators at maximum power. Often this is just a little below bifurcation of the resonator. This maximizes the clearance of your detector noise compared to the noise of your amplifier. For various reasons you may find that all of your resonators do not bifurcate at the exact same drive power. In this case you would like to normalize the tone powers so that they all bifurcate at the same power for a given digital attenuator setting. 
+TUI _option 5 Apply inverse transfer function_ allows you to apply a transfer function to normalize the tone powers so that they are all at the same level. However, for taking noise data in the lab or for observing at the telescope you often want to drive all of the resonators at maximum power. Often this is just a little below bifurcation of the resonator. This maximizes the clearance of your detector noise compared to the noise of your amplifier. For various reasons you may find that all of your resonators do not bifurcate at the exact same drive power. In this case, you would like to normalize the tone powers so that they all bifurcate at the same power for a given digital attenuator setting. 
 
 kidPy contains extra scripts to allow you to do just that.
 
@@ -58,7 +58,7 @@ Take a power sweep.
 
 * This is accomplished with the script **analyze_power_sweep_interactive.py**
 
-   * Call this function with python outside of the TUI in a directory where you would like it store plots and output transfer functions.
+   * Call this function with python outside of the TUI in a directory where you would like it to store plots and output transfer functions.
 
 * This script will output fits for all of the resonators of the non-linearity parameter _a_ versus digital attenuator power.
 
@@ -66,9 +66,11 @@ Take a power sweep.
 
 * Since the fitting never works perfectly after the data have been analyzed an interactive plot will pop up. You can scroll through the resonators by pushing the left and right arrows on the keyboard and you can change the plotted power level by pushing the up and down arrows on the keyboard. If you see that the program has chosen the wrong power you can override that choice by either holding shift and right clicking on the bottom plot where you would like the chosen power to be or you can hold shift and press enter to choose the currently displayed power level as the chosen power level. A screenshot of this interface is shown below. 
 
+ * [[/images/Interactive_power_tuning.png]]
+
 **Step 3.** Take output trans_func and apply it to the frequency comb
 
-* Now you want to apply your transfer function you derived to the systems frequency comb. 
+* Now you want to apply the transfer function you derived to the systems frequency comb. 
 
 * This is accomplished with the script **apply_custom_transfunc.py**
      

@@ -52,17 +52,19 @@ Take a power sweep.
 
    * Currently power_sweep.py is only set up for labbrick attenuators. When I get my hands on a rudat I will try to make it compatible with either.
 
-**Step 2.** Fit the nonlinearity parameter. 
+**Step 2.** Fit the nonlinearity parameter and choose power levels. 
 
 * Now you want to fit the nonlinearity parameter as a function of power. 
 
-* This is accomplished with the script **analyze_power_sweep.py**
+* This is accomplished with the script **analyze_power_sweep_interactive.py**
 
    * Call this function with python outside of the TUI in a directory where you would like it store plots and output transfer functions.
 
 * This script will output fits for all of the resonators of the non-linearity parameter _a_ versus digital attenuator power.
 
-* Fitting is done both in magnitude space and IQ space. Fitting in magnitude space tends to be more reliable so the program uses the magnitude fits to produce an inverse transfer function that normalizes all of the tone powers so that all of the resonators will all bifurcate at the same power as set by your digital attenuator.  
+* Fitting is done both in magnitude space and IQ space. Fitting in magnitude space tends to be more reliable so the program uses the magnitude fits to produce an inverse transfer function that normalizes all of the tone powers so that all of the resonators will all bifurcate at the same power as set by your digital attenuator. 
+
+* Since the fitting never works perfectly after the data have been analyzed an interactive plot will pop up. You can scroll through the resonators by pushing the left and right arrows on the keyboard and you can change the plotted power level by pushing the up and down arrows on the keyboard. If you see that the program has chosen the wrong power you can override that choice by either holding shift and right clicking on the bottom plot where you would like the chosen power to be or you can hold shift and press enter to choose the currently displayed power level as the chosen power level. A screenshot of this interface is shown below. 
 
 **Step 3.** Take output trans_func and apply it to the frequency comb
 
@@ -78,35 +80,51 @@ Take a power sweep.
 
 * Test your transfer function by doing a second power_sweep or a fine_gain.py with analyze = True looking at the output fit_results.pdf to see if all resonators have the same non-linearity parameter (plot on page 3)
 
-**Additional notes**
-* last time I tested this for some reason my transfer function was no longer optimum after cycling the fridge. I am not sure if this is because of the KIDs I was testing or not. In theory you should only have to do this once per cooldown. If your Qs change your bifurcation power will also change so if you operate at a different temperature the transfer function may no longer be ideal. 
-
 ### 5 Common Issues
 
-* PYTHONPATH issues with sudo. 
+* **PYTHONPATH issues with sudo** 
   * sudo doesn't preserve your pythonpath. I fixed this with the line below in my .bashrc
   * alias sudo='sudo PYTHONPATH=$PYTHONPATH'
 
-* Non Roach Packet received
+* **Non Roach Packet received**
    * This happens to me everytime I restart the computer because it resets my mtu on my ethernet for receiving UDP packets
    * sudo ifconfig eth1 -mtu 9000
    * need to figure out how to set this up permanently.
    * Also check that your mac address and ip address that receives the UDP packets are correct in your general_config.
    * Wireshark is also helpful to see if packets are being transmitted or not. 
 
-* Dropping Packets. 
-   * If see missing data in your time series you are probably dropping packets. The best way to check this is to look at the output of the streaming data time and packet_count files. If you use read_multitone.read_stream() from https://github.com/GlennGroupUCB/submm_python_routines it should auto warn you that you are dropping packets. Other wise read in the time and packet count files and plot the delta between points.
+* **Dropping Packets** 
+   * If you see missing data in your time series you are probably dropping packets. The best way to check this is to look at the output of the streaming data time and packet_count files. If you use read_multitone.read_stream() from https://github.com/GlennGroupUCB/submm_python_routines it should auto warn you that you are dropping packets. Other wise read in the time and packet_count files and plot the delta between points.
 
- plt.plot((time-np.roll(time,1))[1:]) 
 
- plt.plot((packet_count-np.roll(packet_count,1))[1:]) 
+```python 
+plt.plot((time-np.roll(time,1))[1:])
+plt.plot((packet_count-np.roll(packet_count,1))[1:])
+```
 
-if the second plot shows any variation from one you have dropped packets. Next you want to examine the plot of the delta time. An example is below
+   * If the second plot shows any variation from 1 packet you have dropped packets. Next you want to examine the first plot of the delta time. An example is below
 
-[[/images/time_plot.png]]
+   * [[/images/time_plot.png]]
 
-![hello](/images/time_plot.png)
 
+    * Here there are several instances where the delta t between grabbing packets jumps to ~0.4 seconds. This can happen for a variaty of reason but probably the kernal has decided to task this processors with some other task and the grabbing of the packets gets delayed. In this case our max and default buffer sizes, which you can find with the following command were both 212992 bytes
+
+    * `sysctl net.core.rmem_max`
+
+    * `sysctl net.core.rmem_default`
+
+    * The packet size is 8324 bytes so we had room for 212992/8324 = 25 packets in our buffer. However, we have several delays that are 0.4 seconds long meaning if we are sampling at 488 Hz 0.4*488 = 195 packets accumulated during that time. Since our buffer was only set to 25 packets 170 packets get dropped. In order to fix this you need to increase your systems buffer size to be greater than the spikes (in packet units) in your delta t plot. In this case I just increased the buffer size to 25 Mb or 3149 packets with the following commands
+
+    * `sudo sysctl -w net.core.rmem_max=26214400`
+
+    * `sudo sysctl -w net.core.rmem_default=26214400`
+
+    * kidPy will detect this change and change the buffer size accordingly. Note that the buffer will fill up with old packets thus before you take any data you need to clean out the buffer. The kidPy software does this for you, but the larger you make the buffer the more time it will take to clean it out. For this case and computer it took 20ms to clear out the 25 Mb buffer.
+
+Additionally, to make this change persistent, add these lines to the end of /etc/sysctl.conf(as root)
+> net.core.rmem_max = 26214400
+
+> net.core.rmem_default = 26214400
 
 
 

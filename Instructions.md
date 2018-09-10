@@ -11,8 +11,31 @@
 
 
 ### 2 Getting Started
-* Start up the TUI with _python kidPy.py_ (sudo may be required)
+**Step 0.**
+* Start up the TUI with _python kidPy.py_ (sudo may be required) For the most part you just follow through the prompted options of kidPy in order. 
 
+**Step 1.**
+* Upload firmware to the Roach by typing 1 and pressing enter.
+
+**Step 2.**
+* Initialize system and UDP connection by typing 2 and pressing enter. 
+
+**Step 3.**
+* Write a test comb by typing 3 and pressing enter. Type "y" and enter when prompted for full comb. At this point the roach should start streaming packets to the computer. You can check that this is happening using option 9 or with a program like wireshark
+
+**Step 4.**
+* Take a VNA sweep. type 10 to and enter to take a VNA sweep. This will use the test comb to do a quick VNA sweep that can be used to locate resonators. 
+
+**Step 5.**
+* Find resonators using the VNA sweep. type 11 and press enter. You will be greated with several plots the final of which will show you where the automatic resonance finding program has identified resonators for you. You can use python's interactive plots to go through and check the VNA sweep. Resonators can be deleted by holding control and left clicking near found resonances and resonators can be added by holding shift and right clicking anywhere on the plot. When finished simply close all of the plots. 
+
+**Step 6.** 
+* Write the tones to the Roach board for your recently found resonances. Type 12 and press enter. This will write one tone per found resonace. 
+
+**Step 7.**
+* Target sweep. Now type 13 to do a target sweep and plot the results. The plot will display a sweep around each targeted resonance frequency in both magnitude space and iq space. You can toggle through which resonator is plotted using the left and right arrows on your keyboard. 
+
+ 
 ### 3 Additional Scripts
 The folder scripts in kidPy contain some additional scripts that you can use by choosing option _16 Execute a script_ from the TUI. A description of these scripts is below. 
 * **fine_gain.py** This script takes two target sweeps one with a small span that samples the resonator loop well and the other is a larger gain scan that samples gain variation and the effects of cable delay. 

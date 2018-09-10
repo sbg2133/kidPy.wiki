@@ -12,7 +12,9 @@
 
 ### 2 Getting Started
 **Step 0.**
-* Start up the TUI with _python kidPy.py_ (sudo may be required) For the most part you just follow through the prompted options of kidPy in order. 
+* Start up the TUI with _python kidPy.py_ (sudo may be required). You will be greeted with the following prompt. For the most part you just follow through the prompted options of kidPy in order. 
+
+* [[/images/TUI.png]]
 
 **Step 1.**
 * Upload firmware to the Roach by typing 1 and pressing enter.

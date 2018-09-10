@@ -22,6 +22,8 @@ The folder scripts in kidPy contain some additional scripts that you can use by 
 * **tune_min.py** and **tune_max_didq.py** These scripts look at the last target sweep and changes the frequencies in the comb to be the minimum of each resonator from the last target sweep or for tune_max_didq.py to the frequency that has the maximum separation in IQ space from adjacent frequency points. By default, it will bring up an interactive plot where you can scroll through the resonators by pressing the left and right arrows on your keyboard and you can change the number of points around the old center frequency to look for the new optimize value by pressing the up and down arrows on your keyboard. In addition, you can hold shift and right click on the magnitude plot to override the automatically picked frequency for any of the points shown on the plot.  
   * By default it tries to apply the last transfer function. 
 
+ * [[/images/tune_min.png]]
+
 * some additional scripts are discussed in [section 4](#4-normalizing-bifurcation-powers) for normalizing bifurcation powers.
 
 
